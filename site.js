@@ -35,14 +35,15 @@
   const self = i => `<button class="open" type="button" data-i="${CARS.length + PEOPLE.length + i}"><img ${src(ALVIN[i].id, '(max-width:820px) 100vw, 42vw')} alt="${ALVIN[i].alt}" loading="lazy"></button>`;
   $('tall').innerHTML = self(0); $('pair').innerHTML = self(1) + self(2);
   const three = (id, list, from) => { $(id).innerHTML = list.map((w, i) => `<button class="open" type="button" data-i="${from + i}"><img ${src(w.id, '(max-width:820px) 100vw, 33vw')} alt="${w.alt}" loading="lazy"></button>`).join(''); };
-  const all = [...CARS, ...PEOPLE, ...ALVIN, ...TOKYO, ...AT_WORK, ...SELFIES, ...DRIFT, ...LITTLE_TOKYO, ...MEET, ...LONG_BEACH, ...STUDIO], box = $('box'); let on = 0;
+  const all = [...CARS, ...PEOPLE, ...ALVIN, ...TOKYO, ...AT_WORK, ...SELFIES, ...DRIFT, ...LITTLE_TOKYO, ...MEET, ...LONG_BEACH, ...STUDIO, ...TRACK_DAY], box = $('box'); let on = 0;
   three('tokyo', TOKYO, all.indexOf(TOKYO[0])); three('at-work', AT_WORK, all.indexOf(AT_WORK[0])); three('selfies', SELFIES, all.indexOf(SELFIES[0]));
   // Rows of whole photographs: each row is as tall as its photographs need. Two in brackets stay side by side on phones.
   const shot = (w, sizes) => `<button class="open" type="button" style="--r:${w.size[0] / w.size[1]}" data-i="${all.indexOf(w)}"><img ${src(w.id, sizes)} alt="${w.alt}" loading="lazy"></button>`;
   const lanes = (list, rows) => rows.map(row => `<div class="lane">${row.map(x => [x].flat().map(i => shot(list[i], '(max-width:820px) 100vw, 50vw'))).map((s, k) => s.length < 2 ? s[0] : `<div class="duo" style="--r:${row[k].reduce((t, i) => t + list[i].size[0] / list[i].size[1], 0)}">${s.join('')}</div>`).join('')}</div>`).join('');
   $('drift').innerHTML = shot(DRIFT[0], '100vw') + lanes(DRIFT, [[1, 2], [3, 4], [7, [5, 6]]]);
   $('beach').innerHTML = shot(LONG_BEACH[0], '100vw') + lanes(LONG_BEACH, [[1, [2, 3]], [4, 5], [6, 7]]);
-  $('dark').innerHTML = shot(STUDIO[0], '100vw') + lanes(STUDIO, [[1, 2], [3, 4], [5, 6]]);
+  $('dark').innerHTML = shot(STUDIO[0], '100vw') + lanes(STUDIO, [[1, 2], [3, 4], [5, 7], [8, 9], [10, 11], [12, 13, 6]]);
+  $('track').innerHTML = shot(TRACK_DAY[0], '100vw') + lanes(TRACK_DAY, [[1, [2, 3]], [4, [5, 6]], [7, 8]]);
   $('little').innerHTML = lanes(LITTLE_TOKYO, [[[0, 1], 2], [3, 4]]);
   three('meet', MEET, all.indexOf(MEET[0]));
   const view = i => { on = (i + all.length) % all.length; const w = all[on]; $('shot').src = `photos/${w.id}.jpg`; $('shot').alt = w.alt; $('cap').innerHTML = names(w); Flip.wire($('cap')); };

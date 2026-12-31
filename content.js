@@ -69,6 +69,17 @@ const LONG_BEACH = [
   { id: 'fdlaugh', size: [1100, 733], alt: 'Two drivers leaning on an orange and black Silvia, clapping and laughing' },
   { id: 'fdshades', size: [1100, 733], alt: 'A man in round tinted glasses laughing beside a camera' },
 ];
+const TRACK_DAY = [
+  { id: 'td-front', size: [1100, 733], alt: 'A black Honda S2000 time attack car, number 18, parked beside its trailer in the desert' },
+  { id: 'td-check', size: [880, 1100], alt: 'A man crouching to check the tyre pressure on the black S2000' },
+  { id: 'td-wait', size: [733, 1100], alt: 'A man sitting on a cool box between runs, looking into the distance, axle stands at his feet' },
+  { id: 'td-talk', size: [880, 1100], alt: 'Two men talking over a binder resting on the rear wing of a black car' },
+  { id: 'td-cabin', size: [880, 1100], alt: 'Inside the stripped cabin: roll cage, switches, gear lever and wiring' },
+  { id: 'td-helmet', size: [880, 1100], alt: 'A driver in the car raising a gloved hand to a black helmet' },
+  { id: 'td-visor', size: [880, 1100], alt: 'Close view through a lifted visor, light breaking into colour across it' },
+  { id: 'td-out', size: [1100, 733], alt: 'The black S2000 alone on the paddock, bare hills behind' },
+  { id: 'td-rear', size: [880, 1100], alt: 'The black S2000 from behind, its tall wing against distant mountains' },
+];
 const STUDIO = [
   { id: 'dk-r34', size: [1100, 738], alt: 'White Skyline R34 sedan lit against pure black, mirrored in the floor' },
   { id: 'dk-impul', size: [960, 634], alt: 'Impul Skyline GT-R R32 in profile, its outline drawn by light' },
@@ -77,6 +88,13 @@ const STUDIO = [
   { id: 'dk-js', size: [960, 640], alt: 'J\u2019s Racing S2000 from behind, red light streaking from its tail lamps' },
   { id: 'dk-evo', size: [960, 640], alt: 'White JUN Project Evo X with its headlights on, against black' },
   { id: 'dk-s14', size: [960, 630], alt: 'Silvia S14 from behind, red tail lights and exhaust haze in the dark' },
+  { id: 'dk-amuse', size: [960, 634], alt: 'Grey Amuse S2000 with deep blue wheels, against black' },
+  { id: 'dk-initiald', size: [960, 634], alt: 'Two panda Sprinter Trueno AE86s facing each other, a tribute to Initial D' },
+  { id: 'dk-silvia', size: [960, 646], alt: 'White Silvia S14 from the front, polished wheels shining against black' },
+  { id: 'dk-r34rear', size: [1080, 638], alt: 'White Skyline R34 sedan from behind, its round tail lights glowing' },
+  { id: 'dk-tommy2', size: [960, 634], alt: 'White Tommykaira Skyline R32 seen from the front and from behind in one picture' },
+  { id: 'dk-page', size: [717, 1100], alt: 'October 2019 calendar page with a black Impul Skyline GT-R' },
+  { id: 'dk-wrx', size: [960, 634], alt: 'Silver Impreza WRX with its lights on, in front of a large Subaru emblem' },
 ];
 const LITTLE_TOKYO = [
   { id: 'lanterns', size: [733, 1100], alt: 'Red and white paper lanterns strung over a tiled roof under a deep blue sky' },
