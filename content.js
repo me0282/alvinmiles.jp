@@ -69,6 +69,15 @@ const LONG_BEACH = [
   { id: 'fdlaugh', size: [1100, 733], alt: 'Two drivers leaning on an orange and black Silvia, clapping and laughing' },
   { id: 'fdshades', size: [1100, 733], alt: 'A man in round tinted glasses laughing beside a camera' },
 ];
+const STUDIO = [
+  { id: 'dk-r34', size: [1100, 738], alt: 'White Skyline R34 sedan lit against pure black, mirrored in the floor' },
+  { id: 'dk-impul', size: [960, 634], alt: 'Impul Skyline GT-R R32 in profile, its outline drawn by light' },
+  { id: 'dk-tommy', size: [960, 634], alt: 'White Tommykaira Skyline R32 from behind, round tail lights glowing' },
+  { id: 'dk-vertex', size: [960, 640], alt: 'Black Vertex Silvia S14, only its edges and bronze rivets catching the light' },
+  { id: 'dk-js', size: [960, 640], alt: 'J\u2019s Racing S2000 from behind, red light streaking from its tail lamps' },
+  { id: 'dk-evo', size: [960, 640], alt: 'White JUN Project Evo X with its headlights on, against black' },
+  { id: 'dk-s14', size: [960, 630], alt: 'Silvia S14 from behind, red tail lights and exhaust haze in the dark' },
+];
 const LITTLE_TOKYO = [
   { id: 'lanterns', size: [733, 1100], alt: 'Red and white paper lanterns strung over a tiled roof under a deep blue sky' },
   { id: 'hama', size: [880, 1100], alt: 'Evening sun on the wooden front of Hama Sushi' },
