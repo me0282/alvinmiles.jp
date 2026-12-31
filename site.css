@@ -56,7 +56,7 @@ dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding
 .months button{min-height:52px;background:none;border:solid #070708;border-width:0 1px 1px 0;font:22px var(--brush);padding:0}
 .months button:not([aria-pressed=true]):hover{background:#e9eaec}.months [aria-pressed=true]{background:#070708;color:#fff}
 .go{font-weight:700;text-underline-offset:6px;text-decoration-thickness:2px}
-.sheet{background:#0b0b0c;color:#fff;box-shadow:0 30px 60px -24px #0009}
+.months .first{grid-column:1/-1;font:500 17px var(--min)}.months .first [lang=en]{font-size:1em}.sheet>.open{background:none}.sheet{background:#0b0b0c;color:#fff;box-shadow:0 30px 60px -24px #0009}
 .pic{display:block;aspect-ratio:3/2;width:100%;object-fit:cover}
 .grid{padding:clamp(12px,2vw,26px)}
 .grid header{all:unset;display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}

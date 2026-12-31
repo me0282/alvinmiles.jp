@@ -93,7 +93,6 @@ const STUDIO = [
   { id: 'dk-silvia', size: [960, 646], alt: 'White Silvia S14 from the front, polished wheels shining against black' },
   { id: 'dk-r34rear', size: [1080, 638], alt: 'White Skyline R34 sedan from behind, its round tail lights glowing' },
   { id: 'dk-tommy2', size: [960, 634], alt: 'White Tommykaira Skyline R32 seen from the front and from behind in one picture' },
-  { id: 'dk-page', size: [717, 1100], alt: 'October 2019 calendar page with a black Impul Skyline GT-R' },
   { id: 'dk-wrx', size: [960, 634], alt: 'Silver Impreza WRX with its lights on, in front of a large Subaru emblem' },
 ];
 const LITTLE_TOKYO = [
@@ -138,6 +137,8 @@ const SELFIES = [
   { id: 'alvin-bear', alt: 'Alvin Miles in a Rilakkuma bear suit, holding a Rilakkuma plush' },
 ];
 const YEAR = 2027;
+// The page the calendar section opens with.
+const FIRST_PAGE = { id: 'cal-2019', size: [1234, 1909], alt: 'October 2019, a page from the first calendar: a black Impul Skyline GT-R from behind, tail lights glowing' };
 const MONTHS = ['一月', '二月', '三月', '四月', '五月', '六月', '七月', '八月', '九月', '十月', '十一月', '十二月'];
 const MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const DAYS_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
