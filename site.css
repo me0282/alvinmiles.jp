@@ -51,7 +51,7 @@ dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding
 #close{position:absolute;right:var(--pad);top:12px}#back,#fwd{position:absolute;bottom:12px;right:var(--pad)}#back{right:calc(var(--pad) + clamp(98px,9vw,130px))}
 
 .cal{background:#fff;color:#070708;color-scheme:light;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:center;padding:clamp(56px,8vw,120px) var(--pad)}
-.caltext{display:grid;gap:24px}.caltext p{max-width:44ch}
+.caltext{display:grid;gap:24px}.caltext p{max-width:44ch}.story{display:grid;gap:14px}.story p{font:400 clamp(18px,1.5vw,21px)/1.75 var(--min)}
 .months{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:solid #070708;border-width:1px 0 0 1px}
 .months button{min-height:52px;background:none;border:solid #070708;border-width:0 1px 1px 0;font:22px var(--brush);padding:0}
 .months button:not([aria-pressed=true]):hover{background:#e9eaec}.months [aria-pressed=true]{background:#070708;color:#fff}
