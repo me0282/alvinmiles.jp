@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://alvinmiles.jp/photos/alvin-stairs-s.jpg">
 <link rel="canonical" href="https://alvinmiles.jp/">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Yuji+Boku&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaisei+Tokumin:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Yuji+Boku&display=swap">
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
@@ -58,14 +58,17 @@
 <section class="film" id="film">
   <div class="screen">
     <video src="video/japan.mp4" poster="video/japan.jpg" width="720" height="1280" preload="none" playsinline aria-label="Alvin Miles in Japan: airport greetings, ramen, friends and goodbyes"></video>
-    <button class="step play" type="button" aria-label="Play the video"><span lang="en">Play</span><span lang="ja">再生</span></button>
+    <button class="play" type="button" aria-label="Play the video"><b data-stay="ja"><span lang="en">Relive</span><span lang="ja">再生</span></b><small>Play<br>1:50</small></button>
+    <div class="time" role="slider" tabindex="-1" aria-label="Position in the video" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+    <div class="knobs" hidden><button class="sound" type="button"></button><button class="full" type="button"><span lang="en">Full screen</span><span lang="ja">全画面</span></button></div>
   </div>
   <div class="filmtext">
-    <h2><span lang="en">Thank you, Japan</span><span lang="ja">ありがとう、日本</span></h2>
+    <h2><span lang="en">Thank&nbsp;you, Japan</span><span lang="ja">ありがとう、日本</span></h2>
     <p><span lang="en">I love Japan. The cars, the culture, the care put into the smallest things.</span><span lang="ja">日本が好きです。車も、文化も、小さなことに込められた心も。</span></p>
     <p><span lang="en">But most of all, the people. They opened their doors, shared their tables and made goodbye hard.</span><span lang="ja">でも、いちばん好きなのは人です。家に迎え、食卓を囲み、別れを惜しんでくれた人たち。</span></p>
     <p><span lang="en">Every time I leave, a part of me stays. I think it already knows where home is.</span><span lang="ja">日本を離れるたびに、心の一部を置いてきます。きっとその心は、帰る場所をもう知っているのだと思います。</span></p>
   </div>
+  <p class="tate" data-stay="ja"><span lang="en">Welcome home</span><span lang="ja">おかえり</span></p>
 </section>
 
 <section class="work" id="work">
@@ -84,13 +87,16 @@
 <section class="film flip" id="boba">
   <div class="screen">
     <video src="video/boba.mp4" poster="video/boba.jpg" width="720" height="1280" preload="none" playsinline aria-label="Boba run: Alvin Miles gets ready, drives to a boba shop, takes photographs and works on his laptop"></video>
-    <button class="step play" type="button" aria-label="Play the boba run video"><span lang="en">Play</span><span lang="ja">再生</span></button>
+    <button class="play" type="button" aria-label="Play the boba run video"><b data-stay="ja"><span lang="en">Relive</span><span lang="ja">再生</span></b><small>Play<br>0:59</small></button>
+    <div class="time" role="slider" tabindex="-1" aria-label="Position in the video" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+    <div class="knobs" hidden><button class="sound" type="button"></button><button class="full" type="button"><span lang="en">Full screen</span><span lang="ja">全画面</span></button></div>
   </div>
   <div class="filmtext">
     <h2><span lang="en">Boba run</span><span lang="ja">ボバラン</span></h2>
     <p><span lang="en">An ordinary day out: headphones on, camera packed, laptop open.</span><span lang="ja">いつもの一日。ヘッドホンをして、カメラを持って、パソコンを開く。</span></p>
     <div class="pair" id="selfies"></div>
   </div>
+  <p class="tate" data-stay="ja"><span lang="en">Heading out</span><span lang="ja">いってきます</span></p>
 </section>
 
 <section class="people" id="people">
@@ -116,6 +122,7 @@
 <section class="contact" id="contact">
   <img src="photos/alvin-peace-s.jpg" srcset="photos/alvin-peace-s.jpg 825w, photos/alvin-peace.jpg 1650w" sizes="(max-width:820px) 100vw, 36vw" width="825" height="1100" alt="Alvin Miles smiling and holding up a peace sign, a black Skyline GT-R behind" loading="lazy">
   <div class="ask">
+  <p class="tate" data-stay="ja"><span lang="en">Road</span><span lang="ja">道</span></p>
   <h2><span lang="en">This is my road</span><span lang="ja">これが僕の道</span></h2>
   <a class="handle" href="https://www.instagram.com/alvinmiles.jp">@alvinmiles.jp</a>
   <p><span lang="en">For shoots, prints and calendars, message me there or write to</span><span lang="ja">撮影、プリント、カレンダーのご相談はInstagramかメールで</span> <a href="mailto:alvinmiles.jp@outlook.com">alvinmiles.jp@outlook.com</a></p>

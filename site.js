@@ -45,9 +45,24 @@
 
   // Films play with sound on tap, one at a time, then return to their poster.
   const films = [...document.querySelectorAll('.screen')].map(el => {
-    const film = el.querySelector('video'), play = el.querySelector('.play'), idle = on => { play.hidden = !on; film.controls = !on; };
-    play.onclick = () => { films.forEach(f => f.pause()); idle(false); film.focus({ preventScroll: true }); film.play().catch(() => idle(true)); };
-    film.onended = () => { idle(true); film.load(); };
+    const $$ = s => el.querySelector(s), film = $$('video'), play = $$('.play'), line = $$('.time'), sound = $$('.sound'); let quiet;
+    const at = p => { line.style.setProperty('--p', p); line.setAttribute('aria-valuenow', Math.round(p * 100)); };
+    const idle = on => { play.hidden = !on; $$('.knobs').hidden = on; line.tabIndex = on && !film.currentTime ? -1 : 0; };
+    const wake = () => { el.classList.remove('rest'); clearTimeout(quiet); quiet = setTimeout(() => el.classList.add('rest'), 2600); };
+    const seek = p => { if (film.duration) { p = Math.max(0, Math.min(1, p)); film.currentTime = Math.min(p * film.duration, film.duration - .1); at(p); wake(); } };
+    const label = () => { sound.innerHTML = film.muted ? '<span lang="en">Sound on</span><span lang="ja">音を出す</span>' : '<span lang="en">Sound off</span><span lang="ja">音を消す</span>'; Flip.wire(sound); };
+    play.onclick = () => { films.forEach(f => f !== film && f.pause()); idle(false); wake(); line.focus({ preventScroll: true }); film.play().catch(() => idle(true)); };
+    film.onclick = () => film.pause(); film.onplay = () => idle(false); film.onpause = () => idle(true);
+    film.ontimeupdate = () => film.duration && at(film.currentTime / film.duration);
+    film.onended = () => { film.load(); at(0); idle(true); };
+    el.onpointermove = wake;
+    const drag = e => { const r = line.getBoundingClientRect(); seek((e.clientY - r.top) / r.height); };
+    line.onpointerdown = e => { if (!film.duration) return play.click(); line.setPointerCapture(e.pointerId); drag(e); };
+    line.onpointermove = e => { if (line.hasPointerCapture(e.pointerId)) drag(e); };
+    line.onkeydown = e => { const d = { ArrowDown: 5, ArrowRight: 5, ArrowUp: -5, ArrowLeft: -5 }[e.key];
+      if (d) { e.preventDefault(); seek((film.currentTime + d) / film.duration); } else if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); film.paused ? play.click() : film.pause(); } };
+    sound.onclick = () => { film.muted = !film.muted; label(); }; label();
+    $$('.full').onclick = () => { if (el.ownerDocument.fullscreenElement) document.exitFullscreen(); else if (film.requestFullscreen) film.requestFullscreen(); else film.webkitEnterFullscreen?.(); };
     return film;
   });
 
