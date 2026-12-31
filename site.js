@@ -94,5 +94,11 @@
   $('months').innerHTML = MONTHS.map((m, i) => `<button type="button" data-stay="ja" aria-pressed="false">${pair(MONTHS_EN[i], m)}</button>`).join('') + `<button type="button" class="first" aria-pressed="true">${pair('The first one, 2019', '最初の一冊、2019年')}</button>`;
   $('months').onclick = e => { const i = [...$('months').children].indexOf(e.target.closest('button')); if (i > 11) first(); else if (i > -1) show(i); };
   first();
+  // His quote lights up stroke by stroke, like the sign it came from.
+  { const t = $('tube');
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      t.classList.add('off');
+      new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { t.classList.add('on'); o.disconnect(); } }, { threshold: .35 }).observe(t);
+    } }
   Flip.wire(); document.fonts.ready.then(Flip.greet);
 }
