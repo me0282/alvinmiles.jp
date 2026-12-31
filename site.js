@@ -25,30 +25,40 @@
 
   // Cars and people. Every photograph opens full screen.
   const names = w => w.en ? `<b><span lang="en">${w.en}</span><span lang="ja">${w.ja}</span></b>` : '';
-  $('reel').innerHTML = CARS.map((w, i) => `<figure style="--r:${w.size[0] / w.size[1]}"><button class="open" type="button" data-i="${i}"><img ${src(w.id, '(max-width:820px) 140vw, 1080px')} alt="${w.alt}" loading="lazy"></button>
-    <figcaption>${names(w)}</figcaption></figure>`).join('');
-  $('wall').innerHTML = PEOPLE.map((w, i) => `<button class="open ${w.span || ''}" type="button" data-i="${i + CARS.length}"><img ${src(w.id, w.span ? '(max-width:820px) 100vw, 50vw' : '(max-width:820px) 50vw, 25vw')} alt="${w.alt}" loading="lazy"></button>`).join('');
-  const reel = $('reel'), step = d => reel.scrollBy({ left: d * reel.clientWidth * .8, behavior: calm ? 'auto' : 'smooth' });
-  $('prev').onclick = () => step(-1); $('next').onclick = () => step(1);
-  reel.addEventListener('keydown', e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); step(d); } });
+  const LISTS = Object.values(OWNERS).flatMap(o => [o.portrait, ...o.shoot]);
+  const all = [...CARS.flatMap(c => [c, ...(c.more || [])]), ...LISTS, ...PEOPLE, ...ALVIN, ...MOMENTS, ...AT_WORK, ...LITTLE_TOKYO, ...LONG_BEACH, ...STUDIO, ...TRACK_DAY, FIRST_PAGE, ...FRIENDS], box = $('box');
+  const no = w => all.indexOf(w), ratio = w => w.size[0] / w.size[1];
+  const figure = w => `<figure style="--r:${ratio(w)}"><button class="open" type="button" data-i="${no(w)}"${w.more ? ` data-shoot="${[w, ...w.more].map(no)}"` : ''}><img ${src(w.id, '(max-width:820px) 140vw, 1080px')} alt="${w.alt}" loading="lazy"></button>`;
+  $('reel').innerHTML = CARS.map(w => figure(w) + `<figcaption>${names(w)}</figcaption></figure>`).join('');
+  document.querySelectorAll('.garage').forEach(g => { const o = OWNERS[g.dataset.owner];
+    g.innerHTML = figure(o.portrait) + '</figure><div class="reel" tabindex="0" role="region" aria-label="Photographs from the shoot">' + o.shoot.map(w => figure(w) + '</figure>').join('') + '</div>'; });
+  $('wall').innerHTML = PEOPLE.map(w => `<button class="open ${w.span || ''}" type="button" data-i="${no(w)}"><img ${src(w.id, w.span ? '(max-width:820px) 100vw, 50vw' : '(max-width:820px) 50vw, 25vw')} alt="${w.alt}" loading="lazy"></button>`).join('');
+  // Every reel steps with its own pair of buttons; the buttons go away when everything already fits.
+  document.querySelectorAll('.reel').forEach(reel => {
+    const bar = (reel.closest('.owner') || $('work').querySelector('.more')).querySelector('.arrows'), step = d => reel.scrollBy({ left: d * reel.clientWidth * .8, behavior: calm ? 'auto' : 'smooth' });
+    bar.querySelector('.back').onclick = () => step(-1); bar.querySelector('.fwd').onclick = () => step(1);
+    reel.addEventListener('keydown', e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); step(d); } });
+    new ResizeObserver(() => { bar.style.visibility = reel.scrollWidth > reel.clientWidth + 4 ? '' : 'hidden'; }).observe(reel);
+  });
 
-  const self = i => `<button class="open" type="button" data-i="${CARS.length + PEOPLE.length + i}"><img ${src(ALVIN[i].id, '(max-width:820px) 100vw, 42vw')} alt="${ALVIN[i].alt}" loading="lazy"></button>`;
-  $('tall').innerHTML = self(0); $('pair').innerHTML = self(1) + self(2);
+  const self = w => `<button class="open" type="button" data-i="${no(w)}"><img ${src(w.id, '(max-width:820px) 100vw, 42vw')} alt="${w.alt}" loading="lazy"></button>`;
+  $('tall').innerHTML = self(ALVIN[0]); $('pair').innerHTML = self(ALVIN[1]) + self(ALVIN[2]); $('moments').innerHTML = MOMENTS.map(self).join('');
   const three = (id, list, from) => { $(id).innerHTML = list.map((w, i) => `<button class="open" type="button" data-i="${from + i}"><img ${src(w.id, '(max-width:820px) 100vw, 33vw')} alt="${w.alt}" loading="lazy"></button>`).join(''); };
-  const all = [...CARS, ...PEOPLE, ...ALVIN, ...TOKYO, ...AT_WORK, ...SELFIES, ...DRIFT, ...LITTLE_TOKYO, ...MEET, ...LONG_BEACH, ...STUDIO, ...TRACK_DAY, FIRST_PAGE, ...FRIENDS], box = $('box'); let on = 0;
-  three('tokyo', TOKYO, all.indexOf(TOKYO[0])); three('at-work', AT_WORK, all.indexOf(AT_WORK[0])); three('selfies', SELFIES, all.indexOf(SELFIES[0]));
+  three('at-work', AT_WORK, no(AT_WORK[0]));
   // Rows of whole photographs: each row is as tall as its photographs need. Two in brackets stay side by side on phones.
   const shot = (w, sizes) => `<button class="open" type="button" style="--r:${w.size[0] / w.size[1]}" data-i="${all.indexOf(w)}"><img ${src(w.id, sizes)} alt="${w.alt}" loading="lazy"></button>`;
   const lanes = (list, rows) => rows.map(row => `<div class="lane">${row.map(x => [x].flat().map(i => shot(list[i], '(max-width:820px) 100vw, 50vw'))).map((s, k) => s.length < 2 ? s[0] : `<div class="duo" style="--r:${row[k].reduce((t, i) => t + list[i].size[0] / list[i].size[1], 0)}">${s.join('')}</div>`).join('')}</div>`).join('');
-  $('drift').innerHTML = shot(DRIFT[0], '100vw') + lanes(DRIFT, [[1, 2], [3, 4], [7, [5, 6]]]);
-  $('beach').innerHTML = shot(LONG_BEACH[0], '100vw') + lanes(LONG_BEACH, [[1, [2, 3]], [4, 5], [6, 7]]);
+  $('beach').innerHTML = shot(LONG_BEACH[0], '100vw') + lanes(LONG_BEACH, [[1, [2, 3]], [4, 5], [6, 7], [8, 9]]);
   $('dark').innerHTML = shot(STUDIO[0], '100vw') + lanes(STUDIO, [[1, 2], [3, 4], [5, 7], [8, 9], [10, 11], [12, 6]]);
   $('track').innerHTML = shot(TRACK_DAY[0], '100vw') + lanes(TRACK_DAY, [[1, [2, 3]], [4, [5, 6]], [7, 8]]);
-  $('friends').innerHTML = shot(FRIENDS[0], '100vw') + lanes(FRIENDS, [[1, [2, 3]], [4, [5, 6]], [7, [8, 9]]]);
+  $('friends').innerHTML = shot(FRIENDS[0], '100vw') + lanes(FRIENDS, [[1, [2, 3]]]);
   $('little').innerHTML = lanes(LITTLE_TOKYO, [[[0, 1], 2], [3, 4]]);
-  three('meet', MEET, all.indexOf(MEET[0]));
-  const view = i => { on = (i + all.length) % all.length; const w = all[on]; $('shot').src = `photos/${w.id}.jpg`; $('shot').alt = w.alt; $('cap').innerHTML = names(w); Flip.wire($('cap')); };
-  document.addEventListener('click', e => { const b = e.target.closest('.open'); if (b) { view(+b.dataset.i); box.showModal(); } });
+  // The full-screen view stays inside one shoot: the car that was tapped, or the section it sits in.
+  let ring = [], on = 0;
+  const view = i => { on = (i + ring.length) % ring.length; const w = all[ring[on]]; $('shot').src = `photos/${w.id}.jpg`; $('shot').alt = w.alt; $('cap').innerHTML = names(w); $('back').hidden = $('fwd').hidden = ring.length < 2; Flip.wire($('cap')); };
+  document.addEventListener('click', e => { const b = e.target.closest('.open'); if (!b) return;
+    ring = b.dataset.shoot ? b.dataset.shoot.split(',').map(Number) : [...b.closest('.garage,.reel,section').querySelectorAll('.open')].map(x => +x.dataset.i);
+    view(ring.indexOf(+b.dataset.i)); box.showModal(); });
   $('close').onclick = () => box.close(); $('back').onclick = () => view(on - 1); $('fwd').onclick = () => view(on + 1);
   $('shot').onclick = () => box.close();
   box.addEventListener('keydown', e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) view(on + d); });
