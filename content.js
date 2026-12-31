@@ -21,23 +21,55 @@ const CARS = [
   { id: 'ae86', size: [825, 1100], en: 'Sprinter Trueno, AE86', ja: 'スプリンタートレノ', alt: 'Red widebody AE86 in a Tokyo parking garage, yellow headlights up' },
   { id: 'r32shop', size: [825, 1100], en: 'Skyline GT-R, R32', ja: 'スカイライン', alt: 'Black Skyline GT-R head-on in a workshop, headlights lit, a white coupe on the lift above' },
   { id: 'rb26', size: [1100, 733], en: 'RB26 engine', ja: 'アールビー26', alt: 'Red RB26 engine cover catching low sun under an open bonnet' },
+  { id: 's13front', size: [1100, 733], en: 'Silvia, S13', ja: 'シルビア', alt: 'Blue Silvia low on the tarmac of a back alley, polished wheels, evening light' },
+  { id: 's13cabin', size: [880, 1100], en: 'Silvia, S13', ja: 'シルビア', alt: 'Silvia cabin with a suede wheel and red bucket seats' },
   { id: 'nsx', size: [1100, 733], en: 'NSX', ja: 'エヌエスエックス', alt: 'Dark blue NSX side-on at dusk, city skyline behind' },
   { id: 'r34yellow', size: [825, 1100], en: 'Skyline GT-R, R34', ja: 'スカイライン', alt: 'A man kneeling beside a yellow Skyline GT-R in hard shadow' },
   { id: 'advan', size: [1100, 733], en: 'Skyline GT-R, R32', ja: 'スカイライン', alt: 'Red and black race Skyline at speed' },
+  { id: 'supradock', size: [880, 1100], en: 'GR Supra', ja: 'GRスープラ', alt: 'Silver and lime GR Supra from behind beside stacked containers, sun on the horizon' },
+  { id: 'suprawheel', size: [880, 1100], en: 'GR Supra', ja: 'GRスープラ', alt: 'Rear wheel and wing of a silver GR Supra in front of a blue container' },
   { id: 'z', size: [825, 1100], en: 'Fairlady Z', ja: 'フェアレディZ', alt: 'Blue Z with its engine exposed, outside the GReddy building' },
   { id: 'gtrbadge', size: [1100, 825], en: 'GT-R badge', ja: 'ジーティーアール', alt: 'Close view of a GT-R badge on black paint' },
   { id: 'supra', size: [1100, 733], en: 'Supra', ja: 'スープラ', alt: 'Green Supra with its bonnet up in a bright workshop' },
   { id: 'celica', size: [825, 1100], en: 'Celica GT', ja: 'セリカ', alt: 'Orange Celica GT head-on, friends talking behind it' },
+  { id: 's2000mist', size: [1100, 733], en: 'S2000', ja: 'エスニセン', alt: 'J’s Racing S2000 on a misty coast road, tail light glowing red' },
   { id: 'r33sun', size: [1100, 733], en: 'Skyline GT-R, R33', ja: 'スカイライン', alt: 'Silver Skyline GT-R from behind in gold evening light' },
+  { id: 'caddy', size: [880, 1100], en: 'Cadillac', ja: 'キャデラック', alt: 'Gold Cadillac low to the floor beneath a glowing grid ceiling' },
   { id: 's2000', size: [825, 1100], en: 'S2000', ja: 'エスニセン', alt: 'Bright blue S2000 from behind on a city street' },
   { id: 'r32wheel', size: [1100, 733], en: 'Skyline GT-R, R32', ja: 'スカイライン', alt: 'Polished wheel and rear quarter of a black Skyline GT-R' },
+  { id: 's13wheel', size: [880, 1100], en: 'Silvia, S13', ja: 'シルビア', alt: 'Polished rear wheel of a blue Silvia, sky reflected in the paint' },
   { id: 'drift', size: [1100, 734], en: 'Mustang', ja: 'マスタング', alt: 'Drift Mustang wrapped in tyre smoke' },
+  { id: 'mustangdusk', size: [1100, 733], en: 'Mustang', ja: 'マスタング', alt: 'Drift Mustang trailing smoke past the fence, low sun flaring through it' },
   { id: 'r32orange', size: [733, 1100], en: 'Skyline GT-R, R32', ja: 'スカイライン', alt: 'Orange Skyline GT-R in front of an open pit garage' },
+  { id: 'caddyfin', size: [880, 1100], en: 'Cadillac', ja: 'キャデラック', alt: 'Gold Cadillac wing seen from above, ceiling lines reflected in the paint' },
   { id: 'row', size: [1100, 733], en: 'GT-R line-up', ja: 'ジーティーアール', alt: 'A row of GT-Rs in blue, white and yellow' },
   { id: 'r34brick', size: [825, 1100], en: 'Skyline GT-R, R34', ja: 'スカイライン', alt: 'Grey Skyline GT-R parked by a painted brick building' },
   { id: 'r32cabin', size: [1100, 733], en: 'Skyline GT-R, R32', ja: 'スカイライン', alt: 'Black Skyline GT-R cabin with bucket seats' },
   { id: 'wrx', size: [1100, 733], en: 'WRX STI', ja: 'インプレッサ', alt: 'Grey widebody WRX STI against a black wall' },
   { id: 'field', size: [1100, 688], en: 'Impreza WRX STI', ja: 'インプレッサ', alt: 'Blue Impreza in long grass under a burning sky' },
+];
+// Drift day: shown in this order.
+const DRIFT = [
+  { id: 'drift180', size: [1100, 733], alt: 'A yellow 180SX sideways at full smoke, desert hills blurred behind' },
+  { id: 'taguchi-peace', size: [619, 1100], alt: 'Kazuya Taguchi in a helmet making two peace signs, above the yellow 180SX seen head-on' },
+  { id: 'pair180', size: [1100, 733], alt: 'Kazuya Taguchi and Ryusei Masui crouching by the rear wheel of the yellow 180SX' },
+  { id: 'taguchi180', size: [1100, 733], alt: 'Kazuya Taguchi with folded arms beside the 180SX, its front bumper missing' },
+  { id: 'tripod180', size: [1100, 733], alt: 'Ryusei Masui and Kazuya Taguchi in front of their cars, a phone on a tripod in the foreground' },
+  { id: 'blue180', size: [880, 1100], alt: 'A woman in a blue dress and leather jacket leaning on the yellow 180SX' },
+  { id: 'bluedress', size: [880, 1100], alt: 'Close portrait of a woman in a blue dress, hand to her cheek, the yellow car behind' },
+  { id: 'parked180', size: [1100, 733], alt: 'The yellow 180SX parked on track, a broken bumper lying beside the tyres' },
+];
+const LITTLE_TOKYO = [
+  { id: 'lanterns', size: [733, 1100], alt: 'Red and white paper lanterns strung over a tiled roof under a deep blue sky' },
+  { id: 'hama', size: [880, 1100], alt: 'Evening sun on the wooden front of Hama Sushi' },
+  { id: 'cats', size: [1100, 733], alt: 'Two beckoning cats, one in a Dodgers mask, and a tanuki in a restaurant window at night' },
+  { id: 'dishes', size: [1100, 733], alt: 'A woven tray of small Japanese dishes and spoons for sale' },
+  { id: 'kouraku', size: [900, 1200], alt: 'The lit sign of Kouraku glowing on a dark street' },
+];
+const MEET = [
+  { id: 'meet-lineup', alt: 'White Silvias and a silver 180SX parked in a row under car park lights' },
+  { id: 'meet-neon', alt: 'A red neon drive-thru sign, two people looking at their phones behind it' },
+  { id: 'meet-180', alt: 'Silver convertible with pop-up headlights outside a lit diner, a thin moon above' },
 ];
 const PEOPLE = [
   { id: 'visor', span: 'big', alt: 'A driver lifting the visor of a red helmet' },
@@ -50,11 +82,13 @@ const PEOPLE = [
   { id: 'knit', alt: 'A woman in green knitwear looking away' },
   { id: 'hat', alt: 'A woman in a black cowboy hat' },
   { id: 'tyres', alt: 'A mechanic unloading a car, low sun behind' },
-  { id: 'yellow', span: 'wide', alt: 'A man leaning out of a yellow car, laughing' },
+  { id: 'hands', span: 'wide', alt: 'An older man in a dark jacket telling a story with both hands' },
+  { id: 'smile', span: 'wide', alt: 'A silver-haired man smiling in conversation' },
   { id: 'cap', alt: 'A driver in sunglasses and a Yokohama cap' },
   { id: 'golden', alt: 'A man leaning on a black Skyline GT-R in evening light' },
   { id: 'workshop', alt: 'A man in a beanie studying his phone under a workshop lamp' },
   { id: 'phone', alt: 'A man looking up from his phone in the workshop' },
+  { id: 'yellow', span: 'wide', alt: 'A man leaning out of a yellow car, laughing' },
 ];
 const AT_WORK = [
   { id: 'shoot1', alt: 'Alvin Miles bent over his camera on an empty road, photographing a black Skyline GT-R at sunset' },
@@ -64,6 +98,7 @@ const AT_WORK = [
 const SELFIES = [
   { id: 'alvin-selfie1', alt: 'Alvin Miles in the car, headphones round his neck and flowers on his cap' },
   { id: 'alvin-selfie2', alt: 'Alvin Miles in the car in clear glasses, a grey hoodie and a black jacket' },
+  { id: 'alvin-bear', alt: 'Alvin Miles in a Rilakkuma bear suit, holding a Rilakkuma plush' },
 ];
 const YEAR = 2027;
 const MONTHS = ['一月', '二月', '三月', '四月', '五月', '六月', '七月', '八月', '九月', '十月', '十一月', '十二月'];
