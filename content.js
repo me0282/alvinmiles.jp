@@ -49,6 +49,18 @@ const CARS = [
   { id: 'field', size: [1100, 688], en: 'Impreza WRX STI', ja: 'インプレッサ', alt: 'Blue Impreza in long grass under a burning sky' },
 ];
 // Drift day: shown in this order.
+const FRIENDS = [
+  { id: 'jp-sun', size: [1100, 733], alt: 'A man with grey hair and a black HKS jacket in low golden light, listening to two friends' },
+  { id: 'jp-listen', size: [1100, 733], alt: 'A man in a grey hoodie and black coat listening, warm evening sun on his face' },
+  { id: 'jp-selfie1', size: [825, 1100], alt: 'Alvin Miles smiling beside the man in the HKS jacket at Fuji Speedway, camera in hand' },
+  { id: 'jp-selfie2', size: [825, 1100], alt: 'Alvin Miles in a racing helmet beside the man in the grey hoodie, who is waving' },
+  { id: 'jp-beard', size: [733, 1100], alt: 'A bearded man in a cap smiling under the sign of the Fuji Speedway Hotel' },
+  { id: 'jp-media', size: [825, 1100], alt: 'Alvin Miles in a pink media bib, smiling in front of the Fuji Speedway grandstand' },
+  { id: 'jp-cap', size: [880, 1100], alt: 'A man in a red cap looking away into the evening sky' },
+  { id: 'jp-nismo', size: [825, 1100], alt: 'Alvin Miles holding his camera beside the NISMO sign on a deep red wall' },
+  { id: 'jp-phone', size: [733, 1100], alt: 'Alvin Miles lit by his phone at night, city lights and a blue car blurred behind' },
+  { id: 'jp-back', size: [825, 1100], alt: 'Alvin Miles from behind, looking out at tower blocks lit up at night' },
+];
 const DRIFT = [
   { id: 'drift180', size: [1100, 733], alt: 'A yellow 180SX sideways at full smoke, desert hills blurred behind' },
   { id: 'taguchi-peace', size: [619, 1100], alt: 'Kazuya Taguchi in a helmet making two peace signs, above the yellow 180SX seen head-on' },
