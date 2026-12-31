@@ -59,6 +59,16 @@ const DRIFT = [
   { id: 'bluedress', size: [880, 1100], alt: 'Close portrait of a woman in a blue dress, hand to her cheek, the yellow car behind' },
   { id: 'parked180', size: [1100, 733], alt: 'The yellow 180SX parked on track, a broken bumper lying beside the tyres' },
 ];
+const LONG_BEACH = [
+  { id: 'fdtandem', size: [1100, 733], alt: 'A red and black GR86 and a green Silvia sideways together, smoke filling the grandstand behind' },
+  { id: 'fdstraight', size: [1100, 733], alt: 'Two cars sliding off the wall under a huge Formula Drift banner, tyre marks across the empty track' },
+  { id: 'fdkazuya', size: [880, 1100], alt: 'Kazuya Taguchi from behind, his name and the number 123 on his racing suit' },
+  { id: 'fdpair', size: [880, 1100], alt: 'Kazuya Taguchi and another driver in racing suits, side by side under umbrellas' },
+  { id: 'fdz', size: [1100, 733], alt: 'A blue Nissan Z at full lock, trailing white smoke past the palm trees' },
+  { id: 'fdgrid', size: [1100, 733], alt: 'Drift cars lined up nose to tail, purple and green light in a windscreen' },
+  { id: 'fdlaugh', size: [1100, 733], alt: 'Two drivers leaning on an orange and black Silvia, clapping and laughing' },
+  { id: 'fdshades', size: [1100, 733], alt: 'A man in round tinted glasses laughing beside a camera' },
+];
 const LITTLE_TOKYO = [
   { id: 'lanterns', size: [733, 1100], alt: 'Red and white paper lanterns strung over a tiled roof under a deep blue sky' },
   { id: 'hama', size: [880, 1100], alt: 'Evening sun on the wooden front of Hama Sushi' },
