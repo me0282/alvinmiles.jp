@@ -14,8 +14,8 @@ const ALVIN = [
 ];
 const MOMENTS = [
   { id: 'jp-nismo', size: [825, 1100], alt: 'Alvin Miles Jr. holding his camera beside the NISMO sign on a deep red wall' },
-  { id: 'jp-phone', size: [733, 1100], alt: 'Alvin Miles Jr. lit by his phone at night, city lights and a blue car blurred behind' },
-  { id: 'jp-back', size: [825, 1100], alt: 'Alvin Miles Jr. from behind, looking out at tower blocks lit up at night' },
+  { id: 'jp-phone', size: [733, 1100], alt: 'Alvin Miles Jr. lit by his phone at night, city lights and a blue car blurred behind, at Tatsumi parking area in Tokyo' },
+  { id: 'jp-back', size: [825, 1100], alt: 'Alvin Miles Jr. from behind, looking out at tower blocks lit up at night from Tatsumi parking area in Tokyo' },
   { id: 'alvin-bear', alt: 'Alvin Miles Jr. in a Rilakkuma bear suit, holding a Rilakkuma plush' },
 ];
 // Off the page for now: Tokyo nights (TOKYO) and After dark (MEET). They come back with more night shoots.
@@ -51,6 +51,7 @@ const CARS = [
     { id: 'caddyfin', size: [880, 1100], en: 'Cadillac', ja: 'キャデラック', alt: 'Gold Cadillac wing seen from above, ceiling lines reflected in the paint' },
   ] },
   { id: 'gtrbadge', size: [1100, 825], en: 'GT-R badge', ja: 'ジーティーアール', alt: 'Close view of a GT-R badge on black paint' },
+  { id: 'r32black', size: [1100, 733], en: 'Skyline, R32', ja: 'スカイライン', alt: 'Black Skyline R32 in a yard of parked Skylines, a man pointing at it' },
 ];
 // One entry per owner: the portrait stays still, the shoot slides beside it.
 const OWNERS = {
@@ -69,9 +70,7 @@ const OWNERS = {
   { id: 'blue180', size: [880, 1100], alt: 'A woman in a blue dress and leather jacket leaning on the yellow 180SX' },
   { id: 'parked180', size: [1100, 733], alt: 'The yellow 180SX parked on track, a broken bumper lying beside the tyres' },
   ] },
-  david: { portrait: { id: 'tyres', size: [825, 1100], alt: 'A man strapping a black Skyline down on its trailer, low sun behind' }, shoot: [
-  { id: 'r32black', size: [1100, 733], alt: 'Black Skyline R32 in a yard of parked Skylines, a man pointing at it' },
-  ] },
+  // David: waiting for his full set. The photo of him loading the car (tyres) belongs there.
 };
 const FRIENDS = [
   { id: 'jp-sun', size: [1100, 733], alt: 'A man with grey hair and a black HKS jacket in low golden light, listening to two friends' },
