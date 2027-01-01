@@ -144,8 +144,8 @@ const PEOPLE = [
   { id: 'jp-beard', alt: 'A bearded man in a cap smiling under the sign of the Fuji Speedway Hotel' },
   { id: 'jp-cap', alt: 'A man in a red cap looking away into the evening sky' },
   { id: 'workshop', alt: 'A man in a beanie studying his phone under a workshop lamp' },
-  { id: 'phone', alt: 'A man looking up from his phone in the workshop' },
   { id: 'yellow', span: 'wide', alt: 'A man leaning out of a yellow car, laughing' },
+  { id: 'phone', alt: 'A man looking up from his phone in the workshop' },
 ];
 const AT_WORK = [
   { id: 'shoot1', alt: 'Alvin Miles Jr. bent over his camera on an empty road, photographing a black Skyline GT-R at sunset' },
